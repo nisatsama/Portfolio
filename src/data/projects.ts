@@ -519,6 +519,10 @@ liveUrl: "https://shelf-sense-wine.vercel.app/",
       ],
     },
     githubUrl: "https://github.com/nisatsama/Travelogia",
+    
+liveUrl:
+  "https://travelogia-8m7e-7i8lc805v-nisat-s-projects.vercel.app/",
+
   },
   {
     id: "airesumeanalyser",
