@@ -130,111 +130,82 @@ implementationHighlights: [
 
 liveUrl: "https://hook-forge-ten.vercel.app/",
   github : "https://github.com/nisatsama/hookforge",
-}
-  {
-    id: "shelfsense",
-    number: "02",
-    name: "ShelfSense",
-    title: "Event-Driven Retail Inventory Intelligence & Replenishment Platform",
-    category: "DISTRIBUTED SYSTEMS",
-    group: "primary",
-    tagline:
-      "An event-driven retail inventory platform designed to support inventory visibility, stockout intelligence, and replenishment decision-making.",
-    problemStatement:
-      "Retail supply chains suffer from inventory phantom reads and overselling when concurrent checkouts hit warehouse ledgers without deterministic row locking and real-time event propagation.",
-    whyBuilt:
-      "Designed to model retail multi-channel inventory synchronization with strict ACID database constraints, Redis catalog caching, and Kafka event streaming across fulfillment centers.",
-    stack: {
-      languageAndFramework: ["Java 21 (LTS)", "Spring Boot 3", "Spring Data JPA"],
-      databaseAndMessaging: ["PostgreSQL", "Apache Kafka", "Redis"],
-      infrastructureAndTesting: ["Docker", "AWS (EC2/RDS setup)", "JUnit 5"],
-      all: [
-        "Java 21",
-        "Spring Boot",
-        "PostgreSQL",
-        "Apache Kafka",
-        "Redis",
-        "Docker",
-        "AWS",
-      ],
-    },
-    implementationHighlights: [
-      "SKU-level inventory tracking across distributed warehouse and store nodes",
-      "Transactional reservation workflows with strict database constraints",
-      "PostgreSQL row-level locking preventing overselling during traffic surges",
-      "Kafka-based event streams for order placement, cancellations, and restocks",
-    ],
-    verifiedCapabilities: [
-      "SKU-Level Stock Visibility: Real-time inventory tracking partitioned by SKU, warehouse ID, and location.",
-      "Transactional Reservation Workflows: Atomically reserves stock during checkout with dedicated expiry windows.",
-      "Database Constraint Enforcement: Strict PostgreSQL CHECK constraints (e.g. quantity >= 0) to categorically prevent negative stock.",
-      "Event-Driven Order Stream: Emits and listens for Kafka topics (OrderPlaced, OrderCancelled, InventoryReplenished).",
-      "High-Speed Read Caching: Hot SKU inventory snapshots cached in Redis to offload repetitive catalog query load.",
-      "Replenishment Baseline Rules: Computes reorder recommendation thresholds considering supplier lead times and safety stock minimums.",
-      "Modular Backend Architecture: Clean domain separation for inventory ledgers, order handlers, and replenishment queues.",
-    ],
-    engineeringNotes: {
-      title: "Architecture & Engineering Decisions",
-      description:
-        "Engineered to solve concurrency bottlenecks in high-volume inventory updates. Prioritizes data consistency over eventual consistency for stock reservation.",
-      architecturalPatterns: [
-        "Event-Driven Architecture: Asynchronous Kafka pub-sub decouples order placement services from warehouse stock decrements.",
-        "Cache-Aside Pattern: Redis caches frequent SKU availability lookups with programmatic cache invalidation on ledger write.",
-        "Optimistic / Pessimistic Concurrency: Row-level locking during high-contention checkout reservation transactions.",
-      ],
-      dataFlow: [
-        "1. Client or store submits purchase/reservation request with SKU and quantity.",
-        "2. Service verifies active stock in Redis cache, then opens transactional DB session.",
-        "3. PostgreSQL acquires row lock on SKU record, verifies constraint (available_stock >= requested), and records reservation.",
-        "4. On successful commit, OrderPlaced event is pushed to Kafka topic.",
-        "5. Warehouse fulfillment and replenishment services ingest Kafka stream to update logistics state.",
-      ],
-      concurrencyAndConsistency: [
-        "PostgreSQL row-level locking during reservation transactions prevents phantom allocations.",
-        "CHECK constraints at table level guarantee inventory counts can never drop below zero even under simultaneous concurrent queries.",
-      ],
-      securityImplementation: [
-        "Spring Security role verification ensuring store personnel and automated services only access authorized warehouse boundaries.",
-      ],
-      failureHandling: [
-        "Order cancellation Kafka events automatically release reserved stock back into the available pool.",
-        "Failed database transactions roll back reservation tokens completely without partial updates.",
-      ],
-      designTradeoffs: [
-        "Direct row locks limit maximum writes per single SKU to database transaction speed, but ensure 100% guarantee against overselling.",
-      ],
-      knownLimitations: [
-        "Inventory replication across geographically dispersed regional warehouses relies on centralized PostgreSQL ledger synchronization.",
-      ],
-    },
-    architectureDiagram: {
-      type: "distributed",
-      description:
-        "Event-driven inventory synchronization system combining PostgreSQL transactional consistency with Kafka streaming",
-      nodes: [
-        { id: "store", label: "Retail / Storefront Client", sublabel: "Order Ingress", type: "client" },
-        { id: "inv_service", label: "Inventory Service", sublabel: "Spring Boot 3", type: "service" },
-        { id: "redis", label: "Redis Cache", sublabel: "Catalog Read Tier", type: "database" },
-        { id: "postgres", label: "PostgreSQL Ledger", sublabel: "ACID Constraints & Row Locks", type: "database" },
-        { id: "kafka", label: "Apache Kafka", sublabel: "Inventory Event Bus", type: "queue" },
-        { id: "replenish", label: "Replenishment Engine", sublabel: "Safety Stock & Reorders", type: "service" },
-      ],
-      connections: [
-        { from: "store", to: "inv_service", label: "Reserve SKU Stock", protocol: "REST / HTTPS" },
-        { from: "inv_service", to: "redis", label: "Check Stock Cache", protocol: "TCP" },
-        { from: "inv_service", to: "postgres", label: "Row Lock & Check Constraints", protocol: "ACID Transaction" },
-        { from: "inv_service", to: "kafka", label: "Emit Order / Stock Event", protocol: "Kafka Protocol" },
-        { from: "kafka", to: "replenish", label: "Ingest Consumption Stream", protocol: "Consumer" },
-        { from: "replenish", to: "postgres", label: "Trigger Restock Entry", protocol: "SQL" },
-      ],
-      flowSteps: [
-        "Storefront submits checkout reservation for target SKU",
-        "Inventory service performs fast read against Redis cache",
-        "PostgreSQL locks SKU row, verifies stock constraints, and executes atomic deduction",
-        "Kafka publishes OrderPlaced event for warehouse and replenishment subscribers",
-        "Replenishment engine checks threshold and suggests supplier reorders when stock breaches safety limits",
-      ],
-    },
+},
+
+
+
+
+
+
+title: "Retail Inventory Intelligence & Demand Forecasting Platform",
+category: "FULL-STACK APPLICATION",
+tagline:
+  "A full-stack retail inventory management and intelligence platform built with Java Spring Boot, React, PostgreSQL, and Python ML. Supports multi-location inventory operations, stock reservations, procurement, inventory transfers, historical-sales-based demand forecasting, and replenishment recommendations.",
+
+problemStatement:
+  "Retailers need to coordinate inventory across warehouses, distribution centres, and stores while preventing inconsistent stock updates, managing procurement, and anticipating future demand. ShelfSense brings these workflows together through transactional inventory management, demand forecasting, and replenishment intelligence.",
+
+whyBuilt:
+  "Built to explore real-world retail operations and backend engineering, combining transactional inventory management, concurrency control, procurement workflows, and an independently deployed Python forecasting service integrated with a Java Spring Boot application.",
+
+stack: {
+  languageAndFramework: [
+    "Java 21",
+    "Spring Boot",
+    "Spring Security",
+    "Spring Data JPA",
+    "React",
+    "TypeScript",
+    "Python",
+    "FastAPI"
+  ],
+  databaseAndMessaging: [
+    "PostgreSQL 16",
+    "Hibernate",
+    "Flyway"
+  ],
+  infrastructureAndTesting: [
+    "Docker",
+    "Docker Compose",
+    "Nginx",
+    "JUnit 5",
+    "Mockito",
+    "Pandas",
+    "NumPy",
+    "scikit-learn",
+    "Joblib",
+    "Tailwind CSS"
+  ],
+  all: [
+    "Java 21",
+    "Spring Boot",
+    "Spring Security",
+    "React",
+    "TypeScript",
+    "PostgreSQL",
+    "Python",
+    "FastAPI",
+    "Pandas",
+    "NumPy",
+    "scikit-learn",
+    "Joblib",
+    "Docker",
+    "JUnit 5",
+    "Flyway"
+  ]
+},
+
+implementationHighlights: [
+  "Multi-location inventory management across warehouses, distribution centres, and retail stores",
+  "Transactional inventory ledger with stock adjustments, reservations, transfers, and procurement workflows",
+  "Optimistic and pessimistic locking with database constraints to maintain inventory consistency and prevent invalid stock allocations",
+  "Purchase order management, supplier tracking, partial goods receipts, and inventory replenishment workflows",
+  "Independent Python FastAPI forecasting service using historical sales data, feature engineering, and a HistGradientBoosting model",
+  "Spring Boot integration with the forecasting service and persisted demand forecasts",
+  "Replenishment recommendations based on forecast demand, safety stock, reorder points, and supplier lead times"
+],
+
+liveUrl: "https://shelf-sense-wine.vercel.app/",
     githubUrl: "https://github.com/nisatsama/ShelfSense",
   },
   {
