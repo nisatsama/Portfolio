@@ -66,122 +66,71 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  {
-    id: "hookforge",
-    number: "01",
-    name: "HookForge",
-    title: "Distributed Webhook Delivery Infrastructure",
-    category: "FLAGSHIP BACKEND",
-    group: "primary",
-    isFlagship: true,
-    tagline:
-      "A multi-tenant webhook delivery platform built with Java and Spring Boot, focusing on reliable event routing, asynchronous processing, delivery tracking, and failure recovery.",
-    problemStatement:
-      "Third-party integrations routinely drop payloads during network blips, destination rate limits, or slow consumer timeouts. HookForge isolates tenant traffic and guarantees at-least-once delivery without cross-service transactions.",
-    whyBuilt:
-      "Built to explore distributed reliability patterns in Java 21, specifically solving the Dual-Write problem across relational databases and message brokers while ensuring multi-tenant delivery security.",
-    stack: {
-      languageAndFramework: ["Java 21 (LTS)", "Spring Boot 3", "Spring Data JPA"],
-      databaseAndMessaging: ["PostgreSQL", "Apache Kafka", "Redis"],
-      infrastructureAndTesting: ["Docker", "Docker Compose", "JUnit 5", "Mockito"],
-      all: [
-        "Java 21",
-        "Spring Boot",
-        "PostgreSQL",
-        "Apache Kafka",
-        "Redis",
-        "Docker",
-        "JUnit",
-        "Mockito",
-      ],
-    },
-    implementationHighlights: [
-      "Transactional Outbox pattern for atomic event persistence and safe publishing",
-      "Kafka-partitioned event pipeline decoupling ingress from delivery workers",
-      "Concurrent delivery claiming using PostgreSQL row locks to prevent duplicate dispatches",
-      "HMAC-SHA256 payload signing for cryptographic integrity and verification",
-    ],
-    verifiedCapabilities: [
-      "Transactional Outbox pattern: Ingress transactions write business events directly into an outbox table within local ACID boundaries.",
-      "Asynchronous Kafka Publisher: Poller background workers stream outbox records to partitioned Kafka topics without 2-phase commits.",
-      "Concurrent Delivery Worker Pools: Workers claim pending dispatches using PostgreSQL row-level locks ('FOR UPDATE SKIP LOCKED') avoiding worker contention.",
-      "Delivery Lifecycle Tracking: Comprehensive state machine tracking PENDING, IN_FLIGHT, DELIVERED, and FAILED states.",
-      "HMAC-SHA256 Payload Signing: Calculates SHA-256 signatures with tenant endpoint secret keys in request headers for payload verification.",
-      "Exponential Backoff Retries: Automated retry scheduling with jitter to prevent thundering herd problems on struggling consumer endpoints.",
-      "Tenant Isolation: Endpoint configurations, tenant-specific rate bounds, and delivery audit logs are partitioned by tenant identity.",
-      "Redis Idempotency Check: Caches unique delivery keys to eliminate redundant dispatches on transient network retries.",
-    ],
-    engineeringNotes: {
-      title: "Architecture & Engineering Decisions",
-      description:
-        "Engineered around resilient asynchronous delivery principles. Avoids distributed 2-phase commits (2PC) across relational databases and Kafka by relying on the Transactional Outbox pattern.",
-      architecturalPatterns: [
-        "Transactional Outbox Pattern: Atomic dual-write elimination; writes outbox messages inside the same database transaction as business logic.",
-        "Competing Consumers Pattern: Kafka consumer groups scale delivery workers horizontally across topic partitions.",
-        "Pessimistic Row Claiming: Delivery dispatcher uses row-level locking with SKIP LOCKED semantics to prevent race conditions among multiple workers.",
-      ],
-      dataFlow: [
-        "1. Ingress API accepts payload, validates tenant credentials, and inserts an Outbox event inside a single PostgreSQL transaction.",
-        "2. Outbox Relay poller streams committed events into designated Kafka topics.",
-        "3. Delivery workers consume Kafka events, compute HMAC-SHA256 signatures, and claim dispatch tasks via PostgreSQL lock.",
-        "4. HTTP client attempts webhook delivery to destination URL with configurable timeouts.",
-        "5. Result status (HTTP 2xx, 4xx, 5xx) updates lifecycle table; failures schedule exponential backoff retries.",
-      ],
-      concurrencyAndConsistency: [
-        "Avoids duplicate dispatches under high concurrency by utilizing PostgreSQL 'FOR UPDATE SKIP LOCKED'.",
-        "Workers process distinct records without thread blocking or deadlock vulnerabilities.",
-        "Redis distributed keys track in-flight idempotency tokens for rapid deduplication.",
-      ],
-      securityImplementation: [
-        "Tenant-scoped API key authorization enforced on all ingress endpoints.",
-        "Outgoing webhooks signed with HMAC-SHA256; destination endpoints verify X-HookForge-Signature header with their shared secret.",
-      ],
-      failureHandling: [
-        "Transient network timeouts and HTTP 5xx responses trigger exponential backoff with randomized jitter.",
-        "Exhausted retries transition to FAILED status for operator inspection and replay.",
-      ],
-      designTradeoffs: [
-        "Outbox polling introduces slight latency (sub-100ms) compared to direct network dispatches, but guarantees message durability even across server crashes.",
-        "Chose PostgreSQL row locks for claiming over Redis queues to maintain single-source-of-truth ACID consistency with delivery history.",
-      ],
-      knownLimitations: [
-        "Requires active database polling loop; at extreme scale, change-data-capture (Debezium) would replace scheduled polling.",
-      ],
-    },
-    architectureDiagram: {
-      type: "event-driven",
-      description:
-        "Outbox-backed asynchronous delivery pipeline connecting PostgreSQL persistence with Kafka distribution",
-      nodes: [
-        { id: "client", label: "Tenant Application", sublabel: "Event Ingress", type: "client" },
-        { id: "api", label: "Spring Boot Ingress", sublabel: "REST API & Auth", type: "service" },
-        { id: "pg", label: "PostgreSQL Database", sublabel: "Outbox & Delivery States", type: "database" },
-        { id: "relay", label: "Outbox Relay Service", sublabel: "Kafka Producer Poller", type: "service" },
-        { id: "kafka", label: "Apache Kafka", sublabel: "Partitioned Topics", type: "queue" },
-        { id: "worker", label: "Delivery Workers", sublabel: "HMAC Signing & Row Lock", type: "service" },
-        { id: "redis", label: "Redis Cache", sublabel: "Idempotency & Deduplication", type: "database" },
-        { id: "endpoint", label: "Destination Server", sublabel: "Customer Webhook Target", type: "external" },
-      ],
-      connections: [
-        { from: "client", to: "api", label: "POST /events", protocol: "HTTPS" },
-        { from: "api", to: "pg", label: "Write Outbox Table", protocol: "ACID TX" },
-        { from: "pg", to: "relay", label: "Poll Unsent", protocol: "SQL" },
-        { from: "relay", to: "kafka", label: "Publish Events", protocol: "Kafka Protocol" },
-        { from: "kafka", to: "worker", label: "Consume Message", protocol: "Consumer Group" },
-        { from: "worker", to: "pg", label: "FOR UPDATE SKIP LOCKED", protocol: "Row Lock" },
-        { from: "worker", to: "redis", label: "Check Idempotency", protocol: "TCP" },
-        { from: "worker", to: "endpoint", label: "Signed POST (HMAC-SHA256)", protocol: "HTTPS" },
-      ],
-      flowSteps: [
-        "Tenant pushes webhook event via REST API",
-        "Ingress stores payload in Outbox table within local PostgreSQL transaction",
-        "Relay worker publishes committed events to Apache Kafka partitioned topic",
-        "Delivery worker claims task using 'FOR UPDATE SKIP LOCKED' and checks Redis idempotency",
-        "Worker executes signed HMAC-SHA256 HTTP dispatch to destination server with backoff",
-      ],
-    },
-    githubUrl: "https://github.com/nisatsama/HookForge",
-  },
+
+
+
+
+title: "Distributed Webhook Delivery Infrastructure",
+category: "FLAGSHIP BACKEND",
+tagline:
+  "A multi-tenant webhook delivery platform built with Java 21 and Spring Boot. Provides durable event ingestion, asynchronous Kafka-based processing, endpoint-specific delivery tracking, persistent retries, failure recovery, and a React developer console.",
+
+problemStatement:
+  "Applications integrating with third-party services need a reliable way to deliver event notifications despite network failures, endpoint downtime, and consumer errors. HookForge provides a centralized webhook delivery infrastructure that handles event persistence, routing, delivery attempts, retries, and operational visibility.",
+
+whyBuilt:
+  "Built to explore distributed backend reliability and event-driven architecture, focusing on the Transactional Outbox pattern, Kafka-based asynchronous processing, concurrent delivery coordination, tenant isolation, cryptographic request signing, and recovery of failed or abandoned deliveries.",
+
+stack: {
+  languageAndFramework: [
+    "Java 21",
+    "Spring Boot",
+    "Spring Security",
+    "Spring Data JPA",
+    "React",
+    "TypeScript"
+  ],
+  databaseAndMessaging: [
+    "PostgreSQL",
+    "Apache Kafka",
+    "Flyway"
+  ],
+  infrastructureAndTesting: [
+    "Docker",
+    "Docker Compose",
+    "JUnit 5",
+    "Mockito",
+    "Testcontainers",
+    "Tailwind CSS"
+  ],
+  all: [
+    "Java 21",
+    "Spring Boot",
+    "Spring Security",
+    "Spring Data JPA",
+    "PostgreSQL",
+    "Apache Kafka",
+    "React",
+    "TypeScript",
+    "Docker",
+    "JUnit 5",
+    "Mockito",
+    "Testcontainers"
+  ]
+},
+
+implementationHighlights: [
+  "Transactional Outbox pattern for durable event persistence and reliable Kafka publishing",
+  "Asynchronous event distribution through Apache Kafka and consumer-based delivery processing",
+  "Concurrent delivery coordination using PostgreSQL row-level locking and processing ownership",
+  "Persistent retry scheduling, abandoned-task recovery, and manual delivery replay",
+  "Tenant-scoped API-key authentication, HMAC-SHA256 request signing, and AES-GCM secret encryption",
+  "React and TypeScript developer console for endpoint management, event inspection, delivery history, and operational metrics"
+],
+
+liveUrl: "https://hook-forge-ten.vercel.app/",
+  github : "https://github.com/nisatsama/hookforge",
+}
   {
     id: "shelfsense",
     number: "02",
