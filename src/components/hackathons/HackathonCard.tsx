@@ -171,7 +171,7 @@ export const HackathonCard: React.FC<HackathonCardProps> = ({
             </button>
           ) : (
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#747C87]">
-              <span>Certificate not uploaded</span>
+              <span>Certificate not available yet</span>
             </span>
           )}
         </div>

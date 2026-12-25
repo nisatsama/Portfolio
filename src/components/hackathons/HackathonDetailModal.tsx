@@ -484,7 +484,7 @@ export const HackathonDetailModal: React.FC<HackathonDetailModalProps> = ({
               </>
             ) : (
               <span className="text-[#747C87]">
-                Certificate not uploaded yet.
+                Certificate not available yet.
               </span>
             )}
           </div>

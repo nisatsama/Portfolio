@@ -247,7 +247,7 @@ export const hackathons: HackathonEntry[] = [
       },
     ],
     githubUrl: "https://github.com/nisatsama/HazeLink",
-    liveDemoUrl: null,
+    liveDemoUrl: "https://hazelink-816029639599.asia-southeast1.run.app/",
     certificateUrl: "/assets/aistudio/Screenshot_2026-12-25_134657_59f32d34.png",
     certificateType: "image",
     certificateMeta: {
