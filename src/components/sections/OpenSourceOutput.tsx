@@ -7,12 +7,18 @@ import {
 import {
   GitMerge,
   CircleDot,
+  CheckCircle2,
   MessageSquareCode,
   ExternalLink,
   FolderGit2,
 } from "lucide-react";
 
 export const OpenSourceOutput: React.FC = () => {
+  const openIssuesCount = reportedIssues.filter((i) => i.status === "Open").length;
+  const closedIssuesCount = reportedIssues.filter(
+    (i) => i.status === "Closed"
+  ).length;
+
   return (
     <section
       aria-labelledby="opensource-heading"
@@ -34,9 +40,15 @@ export const OpenSourceOutput: React.FC = () => {
               {mergedContributions.length} Merged
             </span>
             <span className="text-[#30343C]">·</span>
-            <span className="text-[#E5C07B]">
-              {reportedIssues.length} Open
-            </span>
+            <span className="text-[#E5C07B]">{openIssuesCount} Open</span>
+            {closedIssuesCount > 0 && (
+              <>
+                <span className="text-[#30343C]">·</span>
+                <span className="text-[#B4A0F7]">
+                  {closedIssuesCount} Closed
+                </span>
+              </>
+            )}
             <span className="text-[#30343C]">·</span>
             <span className="text-[#7AA2F7]">
               {codeReviews.length} Review
@@ -142,56 +154,81 @@ export const OpenSourceOutput: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {reportedIssues.map((issue) => (
-            <article
-              key={issue.id}
-              className="p-3.5 rounded-lg bg-[#101114] border border-[#30343C] hover:border-[#E5C07B]/50 transition-colors flex flex-col gap-2"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="text-[11px] text-[#747C87] truncate">
-                    {issue.repository}
+          {reportedIssues.map((issue) => {
+            const isClosed = issue.status === "Closed";
+            return (
+              <article
+                key={issue.id}
+                className={`p-3.5 rounded-lg bg-[#101114] border border-[#30343C] transition-colors flex flex-col gap-2 ${
+                  isClosed
+                    ? "hover:border-[#B4A0F7]/50"
+                    : "hover:border-[#E5C07B]/50"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-[11px] text-[#747C87] truncate">
+                      {issue.repository}
+                    </div>
+                    <div className="text-xs sm:text-sm font-semibold text-[#E6E8EB]">
+                      {issue.label}{" "}
+                      <span
+                        className={`font-mono text-xs font-medium ${
+                          isClosed ? "text-[#B4A0F7]" : "text-[#E5C07B]"
+                        }`}
+                      >
+                        #{issue.issueNumber}
+                      </span>
+                    </div>
                   </div>
-                  <div className="text-xs sm:text-sm font-semibold text-[#E6E8EB]">
-                    {issue.label}{" "}
-                    <span className="text-[#E5C07B] font-mono text-xs font-medium">
-                      #{issue.issueNumber}
-                    </span>
-                  </div>
+
+                  <span
+                    className={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-medium border ${
+                      isClosed
+                        ? "bg-[#B4A0F7]/15 text-[#B4A0F7] border-[#B4A0F7]/30"
+                        : "bg-[#E5C07B]/15 text-[#E5C07B] border-[#E5C07B]/30"
+                    }`}
+                  >
+                    {isClosed ? (
+                      <CheckCircle2 className="w-2.5 h-2.5" />
+                    ) : (
+                      <CircleDot className="w-2.5 h-2.5" />
+                    )}
+                    {isClosed && issue.resolution
+                      ? `${issue.status} · ${issue.resolution}`
+                      : issue.status}
+                  </span>
                 </div>
 
-                <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-[#E5C07B]/15 text-[#E5C07B] border border-[#E5C07B]/30">
-                  <CircleDot className="w-2.5 h-2.5" />
-                  {issue.status}
-                </span>
-              </div>
+                <div className="text-xs font-sans font-medium text-[#E6E8EB]/95 leading-snug">
+                  {issue.title}
+                </div>
 
-              <div className="text-xs font-sans font-medium text-[#E6E8EB]/95 leading-snug">
-                {issue.title}
-              </div>
+                <p className="text-xs font-sans text-[#A0A7B2] leading-relaxed">
+                  {issue.description}
+                </p>
 
-              <p className="text-xs font-sans text-[#A0A7B2] leading-relaxed">
-                {issue.description}
-              </p>
+                <div className="pt-2 mt-auto border-t border-[#30343C]/60 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <span className="text-[#747C87] font-mono text-[10px] uppercase tracking-wider">
+                    [{issue.category}]
+                  </span>
 
-              <div className="pt-2 mt-auto border-t border-[#30343C]/60 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                <span className="text-[#747C87] font-mono text-[10px] uppercase tracking-wider">
-                  [{issue.category}]
-                </span>
-
-                <a
-                  href={issue.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View open issue #${issue.issueNumber} in ${issue.repository} on GitHub`}
-                  className="text-[#7AA2F7] hover:text-[#E5C07B] hover:underline inline-flex items-center gap-1"
-                >
-                  <span>View Issue #{issue.issueNumber}</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-            </article>
-          ))}
+                  <a
+                    href={issue.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${issue.status.toLowerCase()} issue #${issue.issueNumber} in ${issue.repository} on GitHub`}
+                    className={`text-[#7AA2F7] hover:underline inline-flex items-center gap-1 ${
+                      isClosed ? "hover:text-[#B4A0F7]" : "hover:text-[#E5C07B]"
+                    }`}
+                  >
+                    <span>View Issue #{issue.issueNumber}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 

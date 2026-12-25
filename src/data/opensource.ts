@@ -1,4 +1,8 @@
-export type ContributionStatus = "Merged" | "Open" | "Review Submitted";
+export type ContributionStatus =
+  | "Merged"
+  | "Open"
+  | "Closed"
+  | "Review Submitted";
 
 export interface OpenSourceMergedPR {
   id: string;
@@ -19,7 +23,8 @@ export interface OpenSourceIssue {
   issueNumber: number;
   title: string;
   url: string;
-  status: "Open";
+  status: "Open" | "Closed";
+  resolution?: string;
   category: string;
   description: string;
 }
@@ -113,7 +118,8 @@ export const reportedIssues: OpenSourceIssue[] = [
     issueNumber: 9872,
     title: "Feedback form: Unhelpful radio label references the wrong input",
     url: "https://github.com/jenkins-infra/jenkins.io/issues/9872",
-    status: "Open",
+    status: "Closed",
+    resolution: "Completed",
     category: "Accessibility / Bug",
     description:
       "Reported an incorrect label association in the feedback form. The Unhelpful label should reference the corresponding radio button.",
