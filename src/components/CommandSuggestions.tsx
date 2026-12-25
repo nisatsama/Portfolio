@@ -18,7 +18,7 @@ export const CommandSuggestions: React.FC<CommandSuggestionsProps> = ({
     { label: "open HookForge", cmd: "open HookForge", desc: "Flagship" },
     { label: "experience", cmd: "experience", desc: "Internship" },
     { label: "education", cmd: "education", desc: "Adamas Univ" },
-    { label: "opensource", cmd: "opensource", desc: "PR #65" },
+    { label: "opensource", cmd: "opensource", desc: "OSS" },
     { label: "achievements", cmd: "achievements", desc: "Flipkart/SIH" },
     { label: "contact", cmd: "contact", desc: "Reach out" },
     { label: "neofetch", cmd: "neofetch", desc: "System info" },

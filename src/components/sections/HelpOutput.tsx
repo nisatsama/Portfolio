@@ -18,7 +18,7 @@ export const HelpOutput: React.FC<HelpOutputProps> = ({ onRunCommand }) => {
     { name: "hackathons", desc: "Explore 6 hackathon & buildathon projects" },
     { name: "experience", desc: "Professional web development internship" },
     { name: "education", desc: "Adamas University & academic milestones" },
-    { name: "opensource", desc: "Verified upstream contribution (Pugdom v2 PR #65)" },
+    { name: "opensource", desc: "Merged PRs, reported issues & code reviews" },
     { name: "achievements", desc: "Flipkart GRiD 8.0, SIH 2026, and hackathons" },
     { name: "certifications", desc: "AWS, Azure, and Spring credentials" },
     { name: "contact", desc: "Direct email, phone, and location" },
