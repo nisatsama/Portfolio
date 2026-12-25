@@ -9,6 +9,7 @@ export const LsOutput: React.FC<LsOutputProps> = ({ onRunCommand, showAll }) => 
   const dirs = [
     "about",
     "projects",
+    "hackathons",
     "experience",
     "education",
     "opensource",

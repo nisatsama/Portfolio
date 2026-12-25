@@ -13,13 +13,20 @@ import { TerminalEntry } from "../types/terminal";
 import { WhoamiOutput } from "./sections/WhoamiOutput";
 import { TerminalPrompt } from "./TerminalPrompt";
 import { FastForward } from "lucide-react";
+import { HackathonEntry } from "../data/hackathons";
 
 export interface TerminalWindowRef {
   runCommand: (cmd: string) => void;
   clear: () => void;
 }
 
-export const TerminalWindow = forwardRef<TerminalWindowRef, {}>((_, ref) => {
+interface TerminalWindowProps {
+  onOpenHackathonDetails?: (hackathon: HackathonEntry) => void;
+  onViewCertificate?: (hackathon: HackathonEntry) => void;
+}
+
+export const TerminalWindow = forwardRef<TerminalWindowRef, TerminalWindowProps>(
+  ({ onOpenHackathonDetails, onViewCertificate }, ref) => {
   const [history, setHistory] = useState<string[]>([]);
   const [entries, setEntries] = useState<TerminalEntry[]>([]);
   const [currentPath, setCurrentPath] = useState("~");
@@ -79,6 +86,8 @@ export const TerminalWindow = forwardRef<TerminalWindowRef, {}>((_, ref) => {
     const result = parseAndExecuteCommand(trimmed, currentPath, {
       onRunCommand: handleExecute,
       history: [...history, trimmed],
+      onOpenHackathonDetails,
+      onViewCertificate,
     });
 
     if (result.isClear) {

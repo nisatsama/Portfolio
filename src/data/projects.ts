@@ -66,146 +66,268 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-
-
-
-
-title: "Distributed Webhook Delivery Infrastructure",
-category: "FLAGSHIP BACKEND",
-tagline:
-  "A multi-tenant webhook delivery platform built with Java 21 and Spring Boot. Provides durable event ingestion, asynchronous Kafka-based processing, endpoint-specific delivery tracking, persistent retries, failure recovery, and a React developer console.",
-
-problemStatement:
-  "Applications integrating with third-party services need a reliable way to deliver event notifications despite network failures, endpoint downtime, and consumer errors. HookForge provides a centralized webhook delivery infrastructure that handles event persistence, routing, delivery attempts, retries, and operational visibility.",
-
-whyBuilt:
-  "Built to explore distributed backend reliability and event-driven architecture, focusing on the Transactional Outbox pattern, Kafka-based asynchronous processing, concurrent delivery coordination, tenant isolation, cryptographic request signing, and recovery of failed or abandoned deliveries.",
-
-stack: {
-  languageAndFramework: [
-    "Java 21",
-    "Spring Boot",
-    "Spring Security",
-    "Spring Data JPA",
-    "React",
-    "TypeScript"
-  ],
-  databaseAndMessaging: [
-    "PostgreSQL",
-    "Apache Kafka",
-    "Flyway"
-  ],
-  infrastructureAndTesting: [
-    "Docker",
-    "Docker Compose",
-    "JUnit 5",
-    "Mockito",
-    "Testcontainers",
-    "Tailwind CSS"
-  ],
-  all: [
-    "Java 21",
-    "Spring Boot",
-    "Spring Security",
-    "Spring Data JPA",
-    "PostgreSQL",
-    "Apache Kafka",
-    "React",
-    "TypeScript",
-    "Docker",
-    "JUnit 5",
-    "Mockito",
-    "Testcontainers"
-  ]
-},
-
-implementationHighlights: [
-  "Transactional Outbox pattern for durable event persistence and reliable Kafka publishing",
-  "Asynchronous event distribution through Apache Kafka and consumer-based delivery processing",
-  "Concurrent delivery coordination using PostgreSQL row-level locking and processing ownership",
-  "Persistent retry scheduling, abandoned-task recovery, and manual delivery replay",
-  "Tenant-scoped API-key authentication, HMAC-SHA256 request signing, and AES-GCM secret encryption",
-  "React and TypeScript developer console for endpoint management, event inspection, delivery history, and operational metrics"
-],
-
-liveUrl: "https://hook-forge-ten.vercel.app/",
-  github : "https://github.com/nisatsama/hookforge",
-},
-
-
-
-
-
-
-title: "Retail Inventory Intelligence & Demand Forecasting Platform",
-category: "FULL-STACK APPLICATION",
-tagline:
-  "A full-stack retail inventory management and intelligence platform built with Java Spring Boot, React, PostgreSQL, and Python ML. Supports multi-location inventory operations, stock reservations, procurement, inventory transfers, historical-sales-based demand forecasting, and replenishment recommendations.",
-
-problemStatement:
-  "Retailers need to coordinate inventory across warehouses, distribution centres, and stores while preventing inconsistent stock updates, managing procurement, and anticipating future demand. ShelfSense brings these workflows together through transactional inventory management, demand forecasting, and replenishment intelligence.",
-
-whyBuilt:
-  "Built to explore real-world retail operations and backend engineering, combining transactional inventory management, concurrency control, procurement workflows, and an independently deployed Python forecasting service integrated with a Java Spring Boot application.",
-
-stack: {
-  languageAndFramework: [
-    "Java 21",
-    "Spring Boot",
-    "Spring Security",
-    "Spring Data JPA",
-    "React",
-    "TypeScript",
-    "Python",
-    "FastAPI"
-  ],
-  databaseAndMessaging: [
-    "PostgreSQL 16",
-    "Hibernate",
-    "Flyway"
-  ],
-  infrastructureAndTesting: [
-    "Docker",
-    "Docker Compose",
-    "Nginx",
-    "JUnit 5",
-    "Mockito",
-    "Pandas",
-    "NumPy",
-    "scikit-learn",
-    "Joblib",
-    "Tailwind CSS"
-  ],
-  all: [
-    "Java 21",
-    "Spring Boot",
-    "Spring Security",
-    "React",
-    "TypeScript",
-    "PostgreSQL",
-    "Python",
-    "FastAPI",
-    "Pandas",
-    "NumPy",
-    "scikit-learn",
-    "Joblib",
-    "Docker",
-    "JUnit 5",
-    "Flyway"
-  ]
-},
-
-implementationHighlights: [
-  "Multi-location inventory management across warehouses, distribution centres, and retail stores",
-  "Transactional inventory ledger with stock adjustments, reservations, transfers, and procurement workflows",
-  "Optimistic and pessimistic locking with database constraints to maintain inventory consistency and prevent invalid stock allocations",
-  "Purchase order management, supplier tracking, partial goods receipts, and inventory replenishment workflows",
-  "Independent Python FastAPI forecasting service using historical sales data, feature engineering, and a HistGradientBoosting model",
-  "Spring Boot integration with the forecasting service and persisted demand forecasts",
-  "Replenishment recommendations based on forecast demand, safety stock, reorder points, and supplier lead times"
-],
-
-liveUrl: "https://shelf-sense-wine.vercel.app/",
+  {
+    id: "hookforge",
+    number: "01",
+    name: "HookForge",
+    title: "Distributed Webhook Delivery Infrastructure",
+    category: "FLAGSHIP BACKEND",
+    group: "primary",
+    isFlagship: true,
+    tagline:
+      "A multi-tenant webhook delivery platform built with Java 21 and Spring Boot. Provides durable event ingestion, asynchronous Kafka-based processing, endpoint-specific delivery tracking, persistent retries, failure recovery, and a React developer console.",
+    problemStatement:
+      "Applications integrating with third-party services need a reliable way to deliver event notifications despite network failures, endpoint downtime, and consumer errors. HookForge provides a centralized webhook delivery infrastructure that handles event persistence, routing, delivery attempts, retries, and operational visibility.",
+    whyBuilt:
+      "Built to explore distributed backend reliability and event-driven architecture, focusing on the Transactional Outbox pattern, Kafka-based asynchronous processing, concurrent delivery coordination, tenant isolation, cryptographic request signing, and recovery of failed or abandoned deliveries.",
+    stack: {
+      languageAndFramework: [
+        "Java 21",
+        "Spring Boot",
+        "Spring Security",
+        "Spring Data JPA",
+        "React",
+        "TypeScript",
+      ],
+      databaseAndMessaging: [
+        "PostgreSQL",
+        "Apache Kafka",
+        "Flyway",
+      ],
+      infrastructureAndTesting: [
+        "Docker",
+        "Docker Compose",
+        "JUnit 5",
+        "Mockito",
+        "Testcontainers",
+        "Tailwind CSS",
+      ],
+      all: [
+        "Java 21",
+        "Spring Boot",
+        "Spring Security",
+        "Spring Data JPA",
+        "PostgreSQL",
+        "Apache Kafka",
+        "React",
+        "TypeScript",
+        "Docker",
+        "JUnit 5",
+        "Mockito",
+        "Testcontainers",
+      ],
+    },
+    implementationHighlights: [
+      "Transactional Outbox pattern for durable event persistence and reliable Kafka publishing",
+      "Asynchronous event distribution through Apache Kafka and consumer-based delivery processing",
+      "Concurrent delivery coordination using PostgreSQL row-level locking and processing ownership",
+      "Persistent retry scheduling, abandoned-task recovery, and manual delivery replay",
+      "Tenant-scoped API-key authentication, HMAC-SHA256 request signing, and AES-GCM secret encryption",
+      "React and TypeScript developer console for endpoint management, event inspection, delivery history, and operational metrics",
+    ],
+    verifiedCapabilities: [
+      "Transactional Outbox Publishing: Persists events durably in PostgreSQL before publishing asynchronously to Apache Kafka.",
+      "Asynchronous Kafka Processing: Distributes webhook events to consumer-based delivery workers.",
+      "Concurrent Delivery Coordination: Uses PostgreSQL row-level locking and processing ownership across workers.",
+      "Retry & Recovery Pipeline: Supports persistent retry scheduling, abandoned-task recovery, and manual delivery replay.",
+      "Tenant Isolation & Security: Enforces tenant-scoped API-key authentication, HMAC-SHA256 request signing, and AES-GCM secret encryption.",
+      "Developer Console: React and TypeScript console for endpoint management, event inspection, delivery history, and operational metrics.",
+    ],
+    engineeringNotes: {
+      title: "Architecture & Engineering Decisions",
+      description:
+        "Designed around the Transactional Outbox pattern, Kafka-based asynchronous delivery, and PostgreSQL row-level locking for reliable multi-tenant webhook delivery.",
+      architecturalPatterns: [
+        "Transactional Outbox Pattern: Guarantees durable event persistence alongside outbox records before Kafka publishing.",
+        "Event-Driven Processing: Decouples ingestion from outbound HTTP delivery via Apache Kafka consumers.",
+        "Multi-Tenant Isolation: Scopes API keys, endpoints, and delivery history per tenant.",
+      ],
+      dataFlow: [
+        "1. Client submits webhook event using tenant-scoped API-key authentication.",
+        "2. Spring Boot persists the event and outbox record transactionally in PostgreSQL.",
+        "3. Outbox publisher emits the event asynchronously to Apache Kafka.",
+        "4. Delivery consumer claims endpoint deliveries using PostgreSQL row-level locking.",
+        "5. Payload is signed with HMAC-SHA256 and dispatched; status, retries, and history are recorded.",
+      ],
+      concurrencyAndConsistency: [
+        "PostgreSQL row-level locking and processing ownership coordinate concurrent delivery workers.",
+        "Flyway manages repeatable schema migrations for events, endpoints, and delivery tracking.",
+      ],
+      securityImplementation: [
+        "Tenant-scoped API-key authentication via Spring Security.",
+        "HMAC-SHA256 cryptographic request signing for outbound webhook payloads.",
+        "AES-GCM secret encryption for stored endpoint signing secrets.",
+      ],
+      failureHandling: [
+        "Persistent retry scheduling handles transient endpoint downtime and consumer errors.",
+        "Abandoned-task recovery reclaims stuck deliveries and supports manual delivery replay.",
+      ],
+      designTradeoffs: [
+        "Uses PostgreSQL row-level locking and an outbox table for durability and consistency at the cost of additional polling and coordination overhead.",
+      ],
+    },
+    architectureDiagram: {
+      type: "event-driven",
+      description:
+        "Multi-tenant event-driven webhook delivery pipeline pairing Transactional Outbox persistence with Apache Kafka consumers and PostgreSQL locking",
+      nodes: [
+        { id: "console", label: "React Console", sublabel: "TypeScript Developer UI", type: "client" },
+        { id: "api", label: "Ingestion API", sublabel: "Spring Boot & Security", type: "service" },
+        { id: "postgres", label: "PostgreSQL", sublabel: "Outbox & Delivery State", type: "database" },
+        { id: "kafka", label: "Apache Kafka", sublabel: "Async Event Distribution", type: "queue" },
+        { id: "worker", label: "Delivery Workers", sublabel: "HMAC Signing & Retries", type: "service" },
+        { id: "target", label: "Tenant Endpoints", sublabel: "External HTTPS Targets", type: "external" },
+      ],
+      connections: [
+        { from: "console", to: "api", label: "Manage Endpoints & Replay", protocol: "HTTPS / REST" },
+        { from: "api", to: "postgres", label: "Persist Event & Outbox", protocol: "JDBC / JPA" },
+        { from: "postgres", to: "kafka", label: "Outbox Publish", protocol: "Kafka Protocol" },
+        { from: "kafka", to: "worker", label: "Consume Events", protocol: "Consumer Group" },
+        { from: "worker", to: "target", label: "Signed Webhook POST", protocol: "HTTPS / HMAC-SHA256" },
+      ],
+      flowSteps: [
+        "Tenant client ingests an event through the authenticated Spring Boot API",
+        "Event and outbox entry are persisted atomically in PostgreSQL",
+        "Outbox records are published asynchronously to Apache Kafka topics",
+        "Delivery consumers claim tasks using PostgreSQL row-level locking",
+        "Workers dispatch HMAC-SHA256 signed requests and manage persistent retries or recovery",
+      ],
+    },
+    liveUrl: "https://hook-forge-ten.vercel.app/",
+    githubUrl: "https://github.com/nisatsama/hookforge",
+  },
+  {
+    id: "shelfsense",
+    number: "02",
+    name: "ShelfSense",
+    title: "Retail Inventory Intelligence & Demand Forecasting Platform",
+    category: "FULL-STACK APPLICATION",
+    group: "primary",
+    tagline:
+      "A full-stack retail inventory management and intelligence platform built with Java Spring Boot, React, PostgreSQL, and Python ML. Supports multi-location inventory operations, stock reservations, procurement, inventory transfers, historical-sales-based demand forecasting, and replenishment recommendations.",
+    problemStatement:
+      "Retailers need to coordinate inventory across warehouses, distribution centres, and stores while preventing inconsistent stock updates, managing procurement, and anticipating future demand. ShelfSense brings these workflows together through transactional inventory management, demand forecasting, and replenishment intelligence.",
+    whyBuilt:
+      "Built to explore real-world retail operations and backend engineering, combining transactional inventory management, concurrency control, procurement workflows, and an independently deployed Python forecasting service integrated with a Java Spring Boot application.",
+    stack: {
+      languageAndFramework: [
+        "Java 21",
+        "Spring Boot",
+        "Spring Security",
+        "Spring Data JPA",
+        "React",
+        "TypeScript",
+        "Python",
+        "FastAPI",
+      ],
+      databaseAndMessaging: [
+        "PostgreSQL 16",
+        "Hibernate",
+        "Flyway",
+      ],
+      infrastructureAndTesting: [
+        "Docker",
+        "Docker Compose",
+        "Nginx",
+        "JUnit 5",
+        "Mockito",
+        "Pandas",
+        "NumPy",
+        "scikit-learn",
+        "Joblib",
+        "Tailwind CSS",
+      ],
+      all: [
+        "Java 21",
+        "Spring Boot",
+        "Spring Security",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Python",
+        "FastAPI",
+        "Pandas",
+        "NumPy",
+        "scikit-learn",
+        "Joblib",
+        "Docker",
+        "JUnit 5",
+        "Flyway",
+      ],
+    },
+    implementationHighlights: [
+      "Multi-location inventory management across warehouses, distribution centres, and retail stores",
+      "Transactional inventory ledger with stock adjustments, reservations, transfers, and procurement workflows",
+      "Optimistic and pessimistic locking with database constraints to maintain inventory consistency and prevent invalid stock allocations",
+      "Purchase order management, supplier tracking, partial goods receipts, and inventory replenishment workflows",
+      "Independent Python FastAPI forecasting service using historical sales data, feature engineering, and a HistGradientBoosting model",
+      "Spring Boot integration with the forecasting service and persisted demand forecasts",
+      "Replenishment recommendations based on forecast demand, safety stock, reorder points, and supplier lead times",
+    ],
+    verifiedCapabilities: [
+      "Multi-Location Inventory: Coordinates stock across warehouses, distribution centres, and retail stores.",
+      "Transactional Inventory Ledger: Tracks stock adjustments, reservations, transfers, and procurement workflows.",
+      "Concurrency Control: Uses optimistic and pessimistic locking alongside PostgreSQL constraints to prevent invalid stock allocations.",
+      "Procurement Workflows: Supports purchase order management, supplier tracking, partial goods receipts, and replenishment.",
+      "Demand Forecasting Service: Independent Python FastAPI service built with Pandas, NumPy, scikit-learn (HistGradientBoosting), and Joblib.",
+      "Replenishment Intelligence: Generates recommendations using forecast demand, safety stock, reorder points, and supplier lead times.",
+    ],
+    engineeringNotes: {
+      title: "Architecture & Engineering Decisions",
+      description:
+        "Pairs a transactional Java Spring Boot inventory core with an independently deployed Python FastAPI forecasting microservice backed by PostgreSQL 16.",
+      architecturalPatterns: [
+        "Service Decomposition: Separates core transactional inventory operations (Spring Boot) from ML demand forecasting (FastAPI).",
+        "Transactional Ledger Pattern: Captures stock adjustments, reservations, and transfers consistently in PostgreSQL.",
+        "Reverse Proxy & Containerization: Orchestrated with Docker Compose and Nginx.",
+      ],
+      dataFlow: [
+        "1. Retail operations interact with the React & TypeScript frontend behind Nginx.",
+        "2. Spring Boot API executes transactional stock adjustments, reservations, transfers, and purchase orders.",
+        "3. PostgreSQL 16 enforces constraints with optimistic and pessimistic locking.",
+        "4. Spring Boot invokes the Python FastAPI forecasting service with historical sales data.",
+        "5. Persisted forecasts combine with safety stock, reorder points, and lead times to compute replenishment recommendations.",
+      ],
+      concurrencyAndConsistency: [
+        "Optimistic and pessimistic locking prevent conflicting concurrent updates to stock balances.",
+        "PostgreSQL database constraints safeguard against invalid stock allocations.",
+      ],
+      securityImplementation: [
+        "Spring Security protects inventory management, procurement, and replenishment endpoints.",
+      ],
+      failureHandling: [
+        "Transactional rollback boundaries protect ledger consistency across multi-step inventory transfers and partial goods receipts.",
+      ],
+      designTradeoffs: [
+        "Deploying the Python FastAPI forecasting engine separately from Spring Boot adds inter-service integration overhead while allowing ML tooling (Pandas, scikit-learn) to stay isolated.",
+      ],
+    },
+    architectureDiagram: {
+      type: "distributed",
+      description:
+        "Full-stack inventory platform integrating Java Spring Boot transactional workflows with a Python FastAPI HistGradientBoosting forecasting service",
+      nodes: [
+        { id: "ui", label: "React Frontend", sublabel: "TypeScript & Tailwind", type: "client" },
+        { id: "nginx", label: "Nginx Proxy", sublabel: "Routing & Entrypoint", type: "service" },
+        { id: "spring", label: "Spring Boot API", sublabel: "Inventory & Procurement", type: "service" },
+        { id: "postgres", label: "PostgreSQL 16", sublabel: "Ledger, Forecasts & Locks", type: "database" },
+        { id: "ml", label: "FastAPI ML Service", sublabel: "HistGradientBoosting", type: "service" },
+      ],
+      connections: [
+        { from: "ui", to: "nginx", label: "Inventory & Forecast Views", protocol: "HTTPS" },
+        { from: "nginx", to: "spring", label: "API Requests", protocol: "REST / JSON" },
+        { from: "spring", to: "postgres", label: "Transactional Ledger & Locks", protocol: "JDBC / Flyway" },
+        { from: "spring", to: "ml", label: "Request Demand Forecast", protocol: "HTTP / JSON" },
+      ],
+      flowSteps: [
+        "Users manage multi-location stock, transfers, and purchase orders through the React dashboard",
+        "Spring Boot persists inventory movements in PostgreSQL 16 using optimistic and pessimistic locks",
+        "Forecast requests are sent to the independent Python FastAPI service",
+        "HistGradientBoosting model generates historical-sales-based demand forecasts",
+        "Spring Boot persists forecasts and computes replenishment recommendations using safety stock and lead times",
+      ],
+    },
+    liveUrl: "https://shelf-sense-wine.vercel.app/",
     githubUrl: "https://github.com/nisatsama/ShelfSense",
   },
   {

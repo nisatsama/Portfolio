@@ -1,14 +1,72 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { TopNav } from "./components/TopNav";
 import { TerminalWindow, TerminalWindowRef } from "./components/TerminalWindow";
 import { TerminalFooter } from "./components/TerminalFooter";
+import { HackathonsSection } from "./components/hackathons/HackathonsSection";
+import { HackathonDetailModal } from "./components/hackathons/HackathonDetailModal";
+import { CertificateModal } from "./components/hackathons/CertificateModal";
+import { hackathons, HackathonEntry } from "./data/hackathons";
 import { profile } from "./data/profile";
-import { Cpu, Database, Network, ShieldCheck } from "lucide-react";
 
 export function App() {
   const terminalRef = useRef<TerminalWindowRef>(null);
+  const [selectedHackathon, setSelectedHackathon] =
+    useState<HackathonEntry | null>(null);
+  const [certificateHackathon, setCertificateHackathon] =
+    useState<HackathonEntry | null>(null);
+
+  // Sync URL hash (#hackathons and #hackathons/<slug>) with browser history
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash;
+      if (hash.startsWith("#hackathons/")) {
+        const slug = hash.replace("#hackathons/", "").trim();
+        const match = hackathons.find((h) => h.slug === slug || h.id === slug);
+        setSelectedHackathon(match || null);
+      } else {
+        setSelectedHackathon(null);
+        if (hash === "#hackathons") {
+          requestAnimationFrame(() => {
+            document
+              .getElementById("hackathons")
+              ?.scrollIntoView({ behavior: "smooth" });
+          });
+        }
+      }
+    };
+
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
+
+  const handleOpenHackathonDetails = (hackathon: HackathonEntry) => {
+    setSelectedHackathon(hackathon);
+    const targetHash = `#hackathons/${hackathon.slug}`;
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, "", targetHash);
+    }
+  };
+
+  const handleCloseHackathonDetails = () => {
+    setSelectedHackathon(null);
+    if (window.location.hash.startsWith("#hackathons/")) {
+      window.history.pushState(null, "", "#hackathons");
+    }
+  };
+
+  const handleNavigateToHackathons = () => {
+    if (window.location.hash !== "#hackathons") {
+      window.history.pushState(null, "", "#hackathons");
+    }
+    document.getElementById("hackathons")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   const handleNavClick = (command: string) => {
+    if (command === "hackathons") {
+      handleNavigateToHackathons();
+      return;
+    }
     terminalRef.current?.runCommand(command);
   };
 
@@ -43,13 +101,37 @@ export function App() {
         </section>
 
         {/* Central Terminal Window */}
-        <section className="w-full flex justify-center mb-8" aria-label="Terminal Console">
-          <TerminalWindow ref={terminalRef} />
+        <section className="w-full flex justify-center mb-10 sm:mb-12" aria-label="Terminal Console">
+          <TerminalWindow
+            ref={terminalRef}
+            onOpenHackathonDetails={handleOpenHackathonDetails}
+            onViewCertificate={setCertificateHackathon}
+          />
         </section>
+
+        {/* Dedicated Hackathons & Buildathons Showcase */}
+        <HackathonsSection
+          onOpenDetails={handleOpenHackathonDetails}
+          onViewCertificate={setCertificateHackathon}
+          onRunCommand={handleNavClick}
+        />
 
         {/* Minimal Terminal Footer */}
         <TerminalFooter />
       </main>
+
+      {/* Hackathon Details Modal */}
+      <HackathonDetailModal
+        hackathon={selectedHackathon}
+        onClose={handleCloseHackathonDetails}
+        onViewCertificate={setCertificateHackathon}
+      />
+
+      {/* Full-Size Certificate Viewer Modal */}
+      <CertificateModal
+        hackathon={certificateHackathon}
+        onClose={() => setCertificateHackathon(null)}
+      />
     </div>
   );
 }

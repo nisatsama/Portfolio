@@ -14,10 +14,10 @@ export interface ProfileData {
   contact: {
     email: string;
     phone: string;
-    formattedPhone: string;
+    formattedPhone?: string;
     linkedin: string;
     github: string;
-    domain: string;
+    domain?: string;
   };
   specializations: string[];
 }

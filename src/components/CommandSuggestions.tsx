@@ -13,6 +13,7 @@ export const CommandSuggestions: React.FC<CommandSuggestionsProps> = ({
   const primarySuggestions = [
     { label: "whoami", cmd: "whoami", desc: "Identity" },
     { label: "projects", cmd: "projects", desc: "Showcase" },
+    { label: "hackathons", cmd: "hackathons", desc: "6 Builds" },
     { label: "skills", cmd: "skills", desc: "Stack" },
     { label: "open HookForge", cmd: "open HookForge", desc: "Flagship" },
     { label: "experience", cmd: "experience", desc: "Internship" },

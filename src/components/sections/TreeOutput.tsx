@@ -29,6 +29,8 @@ export const TreeOutput: React.FC<TreeOutputProps> = ({ onRunCommand }) => {
       <br />
       │   └── <button onClick={() => onRunCommand?.("open AIResumeAnalyser")} className="text-[#E6E8EB] hover:underline hover:text-[#B4A0F7]">AIResumeAnalyser</button>
       <br />
+      ├── <button onClick={() => onRunCommand?.("hackathons")} className="text-[#7EE787] hover:underline">hackathons</button>
+      <br />
       ├── <button onClick={() => onRunCommand?.("opensource")} className="text-[#7AA2F7] hover:underline">opensource</button>
       <br />
       ├── <button onClick={() => onRunCommand?.("achievements")} className="text-[#7AA2F7] hover:underline">achievements</button>
@@ -38,7 +40,7 @@ export const TreeOutput: React.FC<TreeOutputProps> = ({ onRunCommand }) => {
       └── <button onClick={() => onRunCommand?.("contact")} className="text-[#7AA2F7] hover:underline">contact</button>
       <br />
       <span className="text-[#747C87] text-[11px] block mt-2">
-        8 directories, 6 project repositories
+        9 directories, 6 project repositories, 6 hackathon entries
       </span>
     </pre>
   );

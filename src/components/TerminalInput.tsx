@@ -17,6 +17,7 @@ const AVAILABLE_COMMANDS = [
   "projects --featured",
   "projects --fullstack",
   "projects --additional",
+  "hackathons",
   "experience",
   "education",
   "opensource",
@@ -41,6 +42,12 @@ const AVAILABLE_COMMANDS = [
   "open CodeCollab",
   "open Travelogia",
   "open AIResumeAnalyser",
+  "open SAARTHI",
+  "open Campus Pods",
+  "open HazeLink",
+  "open Orchestrate",
+  "open GST Reconcile AI",
+  "open ThreatLens",
   "ask",
 ];
 

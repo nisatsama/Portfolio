@@ -15,7 +15,9 @@ import { HelpOutput } from "../components/sections/HelpOutput";
 import { TreeOutput } from "../components/sections/TreeOutput";
 import { LsOutput } from "../components/sections/LsOutput";
 import { AskOutput } from "../components/sections/AskOutput";
+import { HackathonsOutput } from "../components/sections/HackathonsOutput";
 import { projects } from "../data/projects";
+import { hackathons, HackathonEntry } from "../data/hackathons";
 import { profile } from "../data/profile";
 
 export interface CommandExecutionResult {
@@ -30,6 +32,8 @@ export function parseAndExecuteCommand(
   callbacks: {
     onRunCommand: (cmd: string) => void;
     history: string[];
+    onOpenHackathonDetails?: (hackathon: HackathonEntry) => void;
+    onViewCertificate?: (hackathon: HackathonEntry) => void;
   }
 ): CommandExecutionResult {
   const trimmed = rawInput.trim();
@@ -159,6 +163,68 @@ export function parseAndExecuteCommand(
         ),
       };
     } else {
+      const matchedHackathon = hackathons.find((h) => {
+        const hId = h.id.toLowerCase();
+        const hSlug = h.slug.toLowerCase();
+        const hName = h.projectName.toLowerCase();
+        const hNormalized = hName.replace(/[\s-_]/g, "");
+        const targetNormalized = cleanedTarget.replace(/[\s-_]/g, "");
+        return (
+          targetNormalized.length > 0 &&
+          (hId === cleanedTarget ||
+            hSlug === cleanedTarget ||
+            hName === cleanedTarget ||
+            hNormalized === targetNormalized ||
+            hNormalized.includes(targetNormalized) ||
+            targetNormalized.includes(hNormalized))
+        );
+      });
+
+      if (matchedHackathon) {
+        if (hasGithubFlag) {
+          if (typeof window !== "undefined") {
+            window.open(matchedHackathon.githubUrl, "_blank", "noopener,noreferrer");
+          }
+          return {
+            output: (
+              <div className="font-mono text-xs sm:text-sm space-y-1.5 py-1 text-[#E6E8EB]">
+                <div className="text-[#7EE787] font-semibold">
+                  Opening GitHub repository for {matchedHackathon.projectName}...
+                </div>
+                <a
+                  href={matchedHackathon.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#7AA2F7] hover:underline text-xs"
+                >
+                  {matchedHackathon.githubUrl}
+                </a>
+              </div>
+            ),
+          };
+        }
+
+        callbacks.onOpenHackathonDetails?.(matchedHackathon);
+        return {
+          output: (
+            <div className="font-mono text-xs sm:text-sm space-y-1 py-1 text-[#E6E8EB]">
+              <div className="text-[#7EE787]">
+                Opening hackathon details for{" "}
+                <span className="font-semibold">{matchedHackathon.projectName}</span>{" "}
+                ({matchedHackathon.eventName})...
+              </div>
+              <button
+                type="button"
+                onClick={() => callbacks.onOpenHackathonDetails?.(matchedHackathon)}
+                className="text-xs text-[#7AA2F7] hover:underline"
+              >
+                Re-open details modal →
+              </button>
+            </div>
+          ),
+        };
+      }
+
       return {
         output: (
           <div className="font-mono text-xs sm:text-sm text-[#FF7B72] space-y-1.5 py-1">
@@ -166,13 +232,28 @@ export function parseAndExecuteCommand(
             <div className="text-[#A0A7B2]">
               Available projects: HookForge, ShelfSense, SupportFlow, CodeCollab, Travelogia, AIResumeAnalyser
             </div>
+            <div className="text-[#A0A7B2]">
+              Hackathons: SAARTHI, Campus Pods, HazeLink, Orchestrate, GST Reconcile AI, ThreatLens
+            </div>
             <div className="text-xs text-[#747C87]">
-              Usage: <span className="text-[#7EE787]">open HookForge</span>, <span className="text-[#7EE787]">open ShelfSense --architecture</span>, or <span className="text-[#7EE787]">open HookForge --github</span>
+              Usage: <span className="text-[#7EE787]">open HookForge</span>, <span className="text-[#7EE787]">open ShelfSense --architecture</span>, or <span className="text-[#7EE787]">open SAARTHI</span>
             </div>
           </div>
         ),
       };
     }
+  }
+
+  // hackathons / buildathons
+  if (mainCmd === "hackathons" || mainCmd === "buildathons") {
+    return {
+      output: (
+        <HackathonsOutput
+          onOpenHackathonDetails={callbacks.onOpenHackathonDetails}
+          onViewCertificate={callbacks.onViewCertificate}
+        />
+      ),
+    };
   }
 
   // experience
@@ -260,7 +341,7 @@ export function parseAndExecuteCommand(
           </p>
           <div className="p-3 rounded-lg bg-[#1E2127] border border-[#30343C] text-xs space-y-1 text-[#E6E8EB]">
             <div>• Email: <a href={`mailto:${profile.contact.email}`} className="text-[#7EE787] underline">{profile.contact.email}</a></div>
-            <div>• Phone: <a href={`tel:${profile.contact.phone}`} className="text-[#7EE787] underline">{profile.contact.formattedPhone}</a></div>
+            <div>• Phone: <a href={`tel:${profile.contact.phone}`} className="text-[#7EE787] underline">{profile.contact.formattedPhone || profile.contact.phone}</a></div>
             <div>• LinkedIn: <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer" className="text-[#7AA2F7] underline">linkedin.com/in/nisat-sama</a></div>
           </div>
           <div className="text-[11px] text-[#747C87]">
