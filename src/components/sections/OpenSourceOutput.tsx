@@ -12,6 +12,7 @@ import {
   ExternalLink,
   FolderGit2,
 } from "lucide-react";
+import { GitHubActivityCard } from "./GitHubActivityCard";
 
 export const OpenSourceOutput: React.FC = () => {
   const openIssuesCount = reportedIssues.filter((i) => i.status === "Open").length;
@@ -62,6 +63,9 @@ export const OpenSourceOutput: React.FC = () => {
           other developers and organizations.
         </p>
       </div>
+
+      {/* Live GitHub Contribution Graph */}
+      <GitHubActivityCard />
 
       {/* 1. Merged Contributions */}
       <section aria-labelledby="oss-merged-heading" className="space-y-2.5">
