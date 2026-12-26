@@ -46,7 +46,7 @@ export interface HackathonEntry {
   thumbnailFilename: string;
   thumbnailAlt: string;
   screenshots: HackathonScreenshot[];
-  githubUrl: string;
+  githubUrl: string | null;
   liveDemoUrl: string | null;
   certificateUrl: string | null;
   certificateType: "image" | "pdf" | null;
@@ -427,5 +427,94 @@ export const hackathons: HackathonEntry[] = [
       downloadFilename: "HackMatrix-26-Certificate-Nisat-Sama.png",
     },
     accent: "red",
+  },
+  {
+    id: "linezero",
+    number: "07",
+    slug: "linezero",
+    eventName: "Coding Ninjas × Google Vibe2Ship Hackathon",
+    projectName: "LineZero",
+    year: "2026",
+    shortLabel: "AI PRODUCTIVITY",
+    description:
+      "An AI-powered smart productivity assistant (ZeroLine) built with React, Node.js, Express, MongoDB, and Google Gemini API to help users prioritize tasks, plan schedules, and manage deadlines.",
+    problem:
+      "Students and professionals juggling overlapping deadlines struggle with manual task prioritization, last-minute stress, and fragmented planning across calendars, notes, and focus timers.",
+    solution:
+      "LineZero combines Eisenhower Matrix task prioritization, AI-generated daily schedules, subtask breakdown, a Pomodoro focus timer, deadline reminders with voice alerts, and calendar (.ics) exports powered by Google Gemini AI.",
+    features: [
+      "AI task prioritization using the Eisenhower Matrix",
+      "AI-generated daily schedules and automatic subtask breakdown",
+      "Smart planner dashboard with task categorization (Learning, Work, Personal, Fitness, Others)",
+      "Smart Notes workspace, goal & habit tracker, and streak monitoring",
+      "Context-aware deadline reminders with 30/15/5-minute voice alerts",
+      "Export schedules as .ics files for Google Calendar and Apple Calendar",
+      "Built-in Pomodoro focus timer and workload analytics",
+      "Voice-enabled AI assistant with natural language interaction",
+    ],
+    contributions: null,
+    technologies: [
+      "React.js",
+      "JavaScript (ES6+)",
+      "CSS3",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Google Gemini API",
+      "Google Cloud Run",
+    ],
+    architectureNote:
+      "Repository README describes deployment on Google Cloud Run; the live demo link is omitted because the documented endpoint currently returns HTTP 404.",
+    thumbnail: null,
+    thumbnailFilename: "linezero.png",
+    thumbnailAlt:
+      "LineZero — AI-powered smart productivity assistant hackathon project",
+    screenshots: [],
+    githubUrl: "https://github.com/nisatsama/LineZero",
+    liveDemoUrl: null,
+    certificateUrl: "/assets/aistudio/Screenshot_2026-12-26_103953_71ef6652.png",
+    certificateType: "image",
+    certificateMeta: {
+      title: "Certificate of Participation",
+      issuer: "Coding Ninjas × Google for Developers (Platform Partner: BlockseBlock)",
+      note: "Vibe2Ship – India's Biggest Vibe Coding Hackathon",
+      downloadFilename: "Vibe2Ship-CodingNinjas-Google-Certificate-Nisat-Sama.png",
+    },
+    accent: "blue",
+  },
+  {
+    id: "audio-call-detector",
+    number: "08",
+    slug: "audio-call-detector",
+    eventName: "HCL GUVI India AI Impact Buildathon",
+    projectName: "Audio Call Detector",
+    year: "2026",
+    shortLabel: "AUDIO DETECTION",
+    description:
+      "Developed an audio call detection solution that detects calls from audio input.",
+    problem: null,
+    solution: null,
+    features: [
+      "Audio-based call detection from supplied audio input",
+    ],
+    contributions: null,
+    technologies: [],
+    thumbnail: null,
+    thumbnailFilename: "audio-call-detector.png",
+    thumbnailAlt:
+      "Audio Call Detector — hackathon project detecting calls from audio input",
+    screenshots: [],
+    githubUrl: null,
+    liveDemoUrl: null,
+    certificateUrl: "/assets/aistudio/Screenshot_2026-12-26_110102_af8d8528.png",
+    certificateType: "image",
+    certificateMeta: {
+      title: "Certificate of Participation",
+      issuer: "HCL GUVI · India AI Impact Summit 2026",
+      issuedDate: "16 February 2026",
+      note: "India AI Impact Buildathon — 40,000+ participants across India (as printed on certificate)",
+      downloadFilename: "India-AI-Impact-Buildathon-Certificate-Nisat-Sama.png",
+    },
+    accent: "purple",
   },
 ];

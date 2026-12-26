@@ -182,6 +182,19 @@ export function parseAndExecuteCommand(
 
       if (matchedHackathon) {
         if (hasGithubFlag) {
+          if (!matchedHackathon.githubUrl) {
+            return {
+              output: (
+                <div className="font-mono text-xs sm:text-sm py-1 text-[#A0A7B2]">
+                  No GitHub repository link is available for{" "}
+                  <span className="text-[#E6E8EB] font-semibold">
+                    {matchedHackathon.projectName}
+                  </span>
+                  .
+                </div>
+              ),
+            };
+          }
           if (typeof window !== "undefined") {
             window.open(matchedHackathon.githubUrl, "_blank", "noopener,noreferrer");
           }
@@ -233,7 +246,7 @@ export function parseAndExecuteCommand(
               Available projects: HookForge, ShelfSense, SupportFlow, CodeCollab, Travelogia, AIResumeAnalyser
             </div>
             <div className="text-[#A0A7B2]">
-              Hackathons: SAARTHI, Campus Pods, HazeLink, Orchestrate, GST Reconcile AI, ThreatLens
+              Hackathons: SAARTHI, Campus Pods, HazeLink, Orchestrate, GST Reconcile AI, ThreatLens, LineZero, Audio Call Detector
             </div>
             <div className="text-xs text-[#747C87]">
               Usage: <span className="text-[#7EE787]">open HookForge</span>, <span className="text-[#7EE787]">open ShelfSense --architecture</span>, or <span className="text-[#7EE787]">open SAARTHI</span>

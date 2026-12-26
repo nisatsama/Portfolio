@@ -48,6 +48,8 @@ const AVAILABLE_COMMANDS = [
   "open Orchestrate",
   "open GST Reconcile AI",
   "open ThreatLens",
+  "open LineZero",
+  "open Audio Call Detector",
   "ask",
 ];
 

@@ -15,7 +15,7 @@ export const HelpOutput: React.FC<HelpOutputProps> = ({ onRunCommand }) => {
     { name: "projects --additional", desc: "Filter to evaluated AI integration work" },
     { name: "open <project>", desc: "Deep architectural dive into a project (e.g. open HookForge)" },
     { name: "open <project> --architecture", desc: "Directly open architecture topology" },
-    { name: "hackathons", desc: "Explore 6 hackathon & buildathon projects" },
+    { name: "hackathons", desc: "Explore 8 hackathon & buildathon projects" },
     { name: "experience", desc: "Professional web development internships" },
     { name: "education", desc: "Adamas University & academic milestones" },
     { name: "opensource", desc: "Merged PRs, reported issues & code reviews" },

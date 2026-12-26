@@ -40,7 +40,7 @@ export const TreeOutput: React.FC<TreeOutputProps> = ({ onRunCommand }) => {
       └── <button onClick={() => onRunCommand?.("contact")} className="text-[#7AA2F7] hover:underline">contact</button>
       <br />
       <span className="text-[#747C87] text-[11px] block mt-2">
-        9 directories, 6 project repositories, 6 hackathon entries
+        9 directories, 6 project repositories, 8 hackathon entries
       </span>
     </pre>
   );

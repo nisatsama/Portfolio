@@ -187,16 +187,18 @@ export const HackathonCard: React.FC<HackathonCardProps> = ({
             <span>Details</span>
           </button>
 
-          <a
-            href={hackathon.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-2.5 py-1.5 rounded-md bg-[#1E2127] hover:bg-[#242831] border border-[#30343C] text-[#E6E8EB] hover:text-[#7EE787] font-mono text-xs flex items-center gap-1.5 transition-colors"
-            title={`Open ${hackathon.projectName} repository on GitHub`}
-          >
-            <FolderGit2 className="w-3.5 h-3.5 text-[#A0A7B2]" />
-            <span>GitHub</span>
-          </a>
+          {hackathon.githubUrl && (
+            <a
+              href={hackathon.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1.5 rounded-md bg-[#1E2127] hover:bg-[#242831] border border-[#30343C] text-[#E6E8EB] hover:text-[#7EE787] font-mono text-xs flex items-center gap-1.5 transition-colors"
+              title={`Open ${hackathon.projectName} repository on GitHub`}
+            >
+              <FolderGit2 className="w-3.5 h-3.5 text-[#A0A7B2]" />
+              <span>GitHub</span>
+            </a>
+          )}
 
           {hackathon.liveDemoUrl && (
             <a

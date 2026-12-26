@@ -79,15 +79,17 @@ export const HackathonsOutput: React.FC<HackathonsOutputProps> = ({
                   <span>cert</span>
                 </button>
               )}
-              <a
-                href={item.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#A0A7B2] hover:text-[#E6E8EB] inline-flex items-center gap-1"
-              >
-                <FolderGit2 className="w-3 h-3" />
-                <span>repo</span>
-              </a>
+              {item.githubUrl && (
+                <a
+                  href={item.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#A0A7B2] hover:text-[#E6E8EB] inline-flex items-center gap-1"
+                >
+                  <FolderGit2 className="w-3 h-3" />
+                  <span>repo</span>
+                </a>
+              )}
               {item.liveDemoUrl && (
                 <a
                   href={item.liveDemoUrl}

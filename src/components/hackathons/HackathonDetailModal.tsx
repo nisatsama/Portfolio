@@ -157,16 +157,18 @@ export const HackathonDetailModal: React.FC<HackathonDetailModalProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <a
-                href={hackathon.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-[#1E2127] hover:bg-[#242831] border border-[#30343C] text-xs font-mono text-[#E6E8EB] flex items-center gap-1.5 transition-colors"
-              >
-                <FolderGit2 className="w-3.5 h-3.5 text-[#A0A7B2]" />
-                <span>GitHub</span>
-                <ExternalLink className="w-3 h-3 text-[#747C87]" />
-              </a>
+              {hackathon.githubUrl && (
+                <a
+                  href={hackathon.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-lg bg-[#1E2127] hover:bg-[#242831] border border-[#30343C] text-xs font-mono text-[#E6E8EB] flex items-center gap-1.5 transition-colors"
+                >
+                  <FolderGit2 className="w-3.5 h-3.5 text-[#A0A7B2]" />
+                  <span>GitHub</span>
+                  <ExternalLink className="w-3 h-3 text-[#747C87]" />
+                </a>
+              )}
 
               {hackathon.liveDemoUrl && (
                 <a
