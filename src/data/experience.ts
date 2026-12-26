@@ -5,10 +5,25 @@ export interface ExperienceItem {
   type: string;
   period: string;
   location: string;
+  technologies?: string[];
   responsibilities: string[];
 }
 
 export const experiences: ExperienceItem[] = [
+  {
+    id: "zoravix-tech",
+    role: "Web Development Intern",
+    company: "Zoravix Tech",
+    type: "Internship",
+    period: "3 months",
+    location: "Remote",
+    technologies: ["Next.js", "React 19", "TypeScript", "Tailwind CSS 4"],
+    responsibilities: [
+      "Contributed to frontend development and implementation.",
+      "Worked with Next.js, React 19, TypeScript, and Tailwind CSS 4.",
+      "Collaborated on implementing and improving the company's web application.",
+    ],
+  },
   {
     id: "inamigos",
     role: "AI Web Development Intern",

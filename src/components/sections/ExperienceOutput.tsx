@@ -10,7 +10,7 @@ export const ExperienceOutput: React.FC = () => {
           <Briefcase className="w-4 h-4 text-[#7EE787]" />
           <span>[Professional Experience]</span>
         </div>
-        <div className="text-xs text-[#747C87]">Industry Internship</div>
+        <div className="text-xs text-[#747C87]">Industry Internships</div>
       </div>
 
       <div className="space-y-4">
@@ -29,6 +29,19 @@ export const ExperienceOutput: React.FC = () => {
                 <div>{exp.location} · {exp.type}</div>
               </div>
             </div>
+
+            {exp.technologies && exp.technologies.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 pt-0.5">
+                {exp.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2 py-0.5 rounded bg-[#101114] border border-[#30343C] text-[11px] font-mono text-[#E6E8EB]/90"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            )}
 
             <div className="space-y-1.5 pt-1">
               <div className="text-[11px] uppercase tracking-wider text-[#747C87]">
