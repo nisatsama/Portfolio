@@ -2,7 +2,8 @@ export type ContributionStatus =
   | "Merged"
   | "Open"
   | "Closed"
-  | "Review Submitted";
+  | "Review Submitted"
+  | "Approved Review";
 
 export interface OpenSourceMergedPR {
   id: string;
@@ -14,6 +15,10 @@ export interface OpenSourceMergedPR {
   status: "Merged";
   category?: string;
   description: string;
+  mergedInto?: string;
+  diffStats?: string;
+  metaNote?: string;
+  details?: string[];
 }
 
 export interface OpenSourceIssue {
@@ -36,8 +41,11 @@ export interface OpenSourceCodeReview {
   prNumber: number;
   title: string;
   url: string;
-  status: "Review Submitted";
+  status: "Review Submitted" | "Approved Review";
+  author?: string;
   description: string;
+  prOutcome?: string;
+  details?: string[];
 }
 
 export const mergedContributions: OpenSourceMergedPR[] = [
@@ -73,6 +81,28 @@ export const mergedContributions: OpenSourceMergedPR[] = [
     category: "Accessibility",
     description:
       "Fixed the feedback form's Unhelpful label association so that it correctly references its corresponding radio button.",
+  },
+  {
+    id: "jenkins-io-pr-9906",
+    label: "Jenkins.io",
+    repository: "jenkins-infra/jenkins.io",
+    prNumber: 9906,
+    title: "Fix lightbox focus restoration and responsive resize handling",
+    url: "https://github.com/jenkins-infra/jenkins.io/pull/9906",
+    status: "Merged",
+    category: "Accessibility / UI",
+    description:
+      "Lightbox focus restoration & responsive cleanup — merged into master and closed Issue #9905.",
+    mergedInto: "master",
+    diffStats: "+899 / -31",
+    metaNote: "2 files · 3 commits · 7 CI checks passed · Closes #9905",
+    details: [
+      "Fixed keyboard focus restoration after lightbox dismissal.",
+      "Prevented stale asynchronous callbacks using operation tokens.",
+      "Handled responsive breakpoint transitions during opening and closing animations.",
+      "Implemented interruption-safe cleanup of dialogs, ghosts, and scrims.",
+      "Added regression tests for focus restoration, animation cancellation, decoding failures, responsive transitions, and repeated open/close cycles.",
+    ],
   },
   {
     id: "owasp-cheatsheets-pr-3199",
@@ -160,5 +190,25 @@ export const codeReviews: OpenSourceCodeReview[] = [
     url: "https://github.com/jenkinsci/jenkins/pull/28191",
     status: "Review Submitted",
     description: "Technical review submitted.",
+  },
+  {
+    id: "appbaseio-reactivesearch-review-403",
+    label: "ReactiveSearch API",
+    repository: "appbaseio/reactivesearch-api",
+    prNumber: 403,
+    title: "Move the AI Answer default off gpt-3.5-turbo before its 23 October shutdown",
+    url: "https://github.com/appbaseio/reactivesearch-api/pull/403",
+    status: "Approved Review",
+    author: "Lakshya-0910",
+    description:
+      "Suggested changes and approved the implementation.",
+    prOutcome:
+      "Closed without merging — AppbaseIO 9.5.0 addressed the reported issue independently.",
+    details: [
+      "Reviewed the migration from gpt-3.5-turbo to gpt-4.1-mini.",
+      "Reviewed GPT-5 compatibility using max_completion_tokens instead of max_tokens.",
+      "Examined request-body generation and regression test coverage.",
+      "The author confirmed the implementation and tests addressed the review concern.",
+    ],
   },
 ];
